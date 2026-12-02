@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test test.mjs"
+    "build": "node -e \"process.env.SITE_URL ||= process.env.RENDER_EXTERNAL_URL || 'https://taroyasno.tuqo.app'; import('./build.mjs')\"",
+    "test": "node --test test.mjs",
+    "build:preview": "node build.mjs"
   },
   "engines": {
     "node": ">=22"
